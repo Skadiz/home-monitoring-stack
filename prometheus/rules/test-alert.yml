@@ -1,0 +1,13 @@
+groups:
+  - name: test-alerts
+    rules:
+      - alert: AlwaysFiringTest
+        expr: vector(1)
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary:     "Test alert - monitoring chain is working"
+          description: |
+            This is a test alert to verify the full chain:
+            Prometheus → Alertmanager → Telegram

@@ -1,0 +1,15 @@
+groups:
+  - name: host-resources
+    rules:
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary:     "High CPU usage detected on {{ $labels.instance }}"
+          description: |
+            CPU usage is above 80% for more than 5 minutes.
+            Current value: {{ printf "%.1f" $value }}%
+            Instance: {{ $labels.instance }}
+            Job: {{ $labels.job }}
